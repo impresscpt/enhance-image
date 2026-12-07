@@ -1,368 +1,133 @@
-
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Photo Lab - Photo Enhancer</title>
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f7fb">
+<title>ClearFace — Photo Enhancer</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:Arial,sans-serif;
-  background:#f3f6fb;
-  color:#172033;
-}
-header{
-  background:#101827;
-  color:white;
-  padding:20px;
-  text-align:center;
-}
-header h1{font-size:26px}
-header p{color:#b7c4d8;margin-top:7px}
-.container{
-  max-width:850px;
-  margin:30px auto;
-  padding:15px;
-}
-.card{
-  background:white;
-  border-radius:18px;
-  padding:24px;
-  box-shadow:0 5px 25px #17203312;
-  margin-bottom:20px;
-}
-.upload{
-  border:2px dashed #8da4c5;
-  border-radius:14px;
-  padding:35px 15px;
-  text-align:center;
-  cursor:pointer;
-  background:#f8faff;
-}
-.upload:hover{border-color:#2563eb}
-.upload .symbol{font-size:45px}
-.upload h3{margin:12px 0}
-.upload p{color:#75839a;font-size:13px}
-input[type=file]{display:none}
-.preview{
-  display:none;
-  margin-top:20px;
-  text-align:center;
-}
-.preview img{
-  max-width:100%;
-  max-height:350px;
-  border-radius:12px;
-  object-fit:contain;
-}
-.section-title{
-  font-size:17px;
-  margin-bottom:15px;
-}
-.modes{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-}
-.mode{
-  border:2px solid #e1e7f0;
-  padding:17px 10px;
-  border-radius:12px;
-  cursor:pointer;
-  text-align:center;
-  background:white;
-}
-.mode.active{
-  border-color:#2563eb;
-  background:#eff6ff;
-  color:#1d4ed8;
-}
-.mode strong{display:block;margin:8px 0}
-.mode span{font-size:12px;color:#75839a}
-.range{
-  margin-top:20px;
-}
-.range input{width:100%;margin-top:12px}
-.range-label{
-  display:flex;
-  justify-content:space-between;
-  font-size:14px;
-}
-button{
-  border:0;
-  border-radius:11px;
-  padding:15px;
-  cursor:pointer;
-  font-size:15px;
-  font-weight:bold;
-}
-.enhance{
-  width:100%;
-  color:white;
-  background:linear-gradient(110deg,#2563eb,#7c3aed);
-  margin-top:22px;
-}
-button:disabled{opacity:.5;cursor:not-allowed}
-.result{display:none}
-.result-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-.result-grid img{
-  width:100%;
-  border-radius:10px;
-  max-height:300px;
-  object-fit:contain;
-  background:#f1f5f9;
-}
-.result-grid p{text-align:center;margin:8px;font-size:13px}
-.download{
-  display:block;
-  width:100%;
-  text-align:center;
-  text-decoration:none;
-  background:#16a34a;
-  color:white;
-  padding:15px;
-  border-radius:10px;
-  margin-top:18px;
-  font-weight:bold;
-}
-.status{
-  text-align:center;
-  margin-top:15px;
-  font-size:14px;
-  color:#64748b;
-}
-footer{
-  text-align:center;
-  padding:25px;
-  color:#64748b;
-  font-size:13px;
-}
-@media(max-width:500px){
-  .container{margin:15px auto}
-  .card{padding:17px}
-  header h1{font-size:22px}
-}
+:root{--bg:#f5f7fc;--ink:#182238;--muted:#6b7890;--line:#e5eaf3;--a:#526dff;--b:#9258ec}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{height:70px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 1120px)/2))}
+.brand{font-size:20px;font-weight:850;letter-spacing:-.7px}.brand i{font-style:normal;color:var(--a)}.tag{font-size:11px;font-weight:750;color:#6258cb;background:#f0edff;padding:8px 12px;border-radius:20px}
+main{max-width:1120px;margin:auto;padding:40px 20px 60px}.hero{text-align:center;margin:0 auto 30px}.eyebrow{font-size:11px;letter-spacing:1.5px;font-weight:800;color:var(--a)}h1{font-size:clamp(29px,5vw,46px);letter-spacing:-1.6px;margin:10px 0}.grad{background:linear-gradient(90deg,var(--a),var(--b));background-clip:text;color:transparent}.hero p{color:var(--muted);line-height:1.7;margin:0 auto;max-width:650px}
+.layout{display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:0 8px 25px #24385b08}.panel h2{font-size:15px;margin:0 0 15px}
+.drop{display:block;border:1.5px dashed #c8d2e6;background:#fafbff;border-radius:15px;text-align:center;padding:25px 12px;cursor:pointer}.drop:hover,.drop.over{border-color:var(--a);background:#f4f6ff}.upicon{width:46px;height:46px;border-radius:14px;background:#eef0ff;color:var(--a);display:grid;place-items:center;margin:0 auto 10px;font-size:23px}.drop b{font-size:13px}.drop small{display:block;color:var(--muted);font-size:11px;margin-top:6px}input[type=file]{display:none}
+.filename{font-size:11px;color:var(--muted);margin:10px 0 20px;overflow-wrap:anywhere}
+.modes{display:grid;gap:8px}.mode{display:flex;align-items:center;gap:10px;border:1px solid var(--line);padding:11px;border-radius:12px;cursor:pointer}.mode:has(input:checked){border-color:#8795ff;background:#f5f6ff}.mode input{accent-color:var(--a)}.mode b{display:block;font-size:12px}.mode small{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+.controls{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.control{margin:13px 0}.control label{display:flex;justify-content:space-between;font-size:12px;font-weight:650}.control output{color:var(--a)}input[type=range]{width:100%;accent-color:var(--a);margin-top:9px}
+.btn{border:0;border-radius:12px;padding:13px 15px;font-size:13px;font-weight:750;cursor:pointer;font-family:inherit}.primary{width:100%;margin-top:17px;color:white;background:linear-gradient(100deg,var(--a),var(--b));box-shadow:0 6px 16px #6575fa35}.secondary{background:#eff1ff;color:#4d60dc}.btn:disabled{opacity:.4;cursor:not-allowed}
+.previewhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.previewhead h2{margin:0}.status{font-size:10px;color:#758198;background:#f2f4f8;border-radius:20px;padding:7px 10px}
+.stage{min-height:360px;border:1px solid var(--line);border-radius:14px;background:repeating-conic-gradient(#f4f6fa 0% 25%,white 0% 50%) 50%/20px 20px;display:grid;place-items:center;overflow:hidden}.placeholder{text-align:center;color:#9aa5b8;padding:30px}.placeholder strong{display:block;font-size:13px;color:#6d7890;margin:9px}.placeholder span{font-size:35px}
+canvas{display:block;max-width:100%;max-height:650px;width:auto;height:auto;object-fit:contain}
+.actions{display:flex;gap:10px;margin-top:14px}.actions .btn{flex:1}.hint{font-size:11px;color:#8490a4;line-height:1.6;margin:13px 0 0}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.feature{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px}.feature b{display:block;font-size:12px;margin:7px 0 4px}.feature small{font-size:10px;color:var(--muted);line-height:1.5}
+footer{text-align:center;color:#98a2b2;font-size:10px;padding:20px}
+@media(max-width:760px){main{padding:28px 14px 45px}.layout{grid-template-columns:1fr}.stage{min-height:260px}.features{grid-template-columns:1fr 1fr}header{padding:0 14px}}
+@media(max-width:430px){.features{grid-template-columns:1fr}.tag{font-size:9px}.actions{flex-direction:column}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <h1>✨ AI PHOTO LAB</h1>
-  <p>Professional AI Photo Enhancer</p>
-</header>
-
-<div class="container">
-
-  <div class="card">
-    <h2 class="section-title">Upload Your Photo</h2>
-
-    <label class="upload" for="photo">
-      <div class="symbol">📸</div>
-      <h3>Choose Your Image</h3>
-      <p>Click here to upload JPG, PNG or WEBP</p>
-      <p>Maximum size: 10 MB</p>
-    </label>
-
-    <input type="file" id="photo" accept="image/jpeg,image/png,image/webp">
-
-    <div class="preview" id="preview">
-      <h3 style="margin-bottom:12px">Original Photo</h3>
-      <img id="original" alt="Original photo">
-    </div>
-  </div>
-
-  <div class="card">
-    <h2 class="section-title">Select Enhancement Mode</h2>
-
-    <div class="modes">
-      <div class="mode active" data-mode="both">
-        <div style="font-size:28px">✨</div>
-        <strong>Both AI Tools</strong>
-        <span>Blur + Face Smooth</span>
-      </div>
-
-      <div class="mode" data-mode="blur">
-        <div style="font-size:28px">🔍</div>
-        <strong>Blur Remove</strong>
-        <span>Restore image details</span>
-      </div>
-
-      <div class="mode" data-mode="face">
-        <div style="font-size:28px">😊</div>
-        <strong>Face Smooth</strong>
-        <span>Natural skin smoothing</span>
-      </div>
-
-      <div class="mode" data-mode="upscale">
-        <div style="font-size:28px">HD</div>
-        <strong>HD Enhance</strong>
-        <span>Improve image quality</span>
-      </div>
-    </div>
-
-    <div class="range">
-      <div class="range-label">
-        <strong>Face Smoothness</strong>
-        <span id="smoothValue">40%</span>
-      </div>
-      <input type="range" id="smooth" min="0" max="100" value="40">
-    </div>
-
-    <button class="enhance" id="enhanceBtn" disabled>
-      ✨ Enhance Photo with AI
-    </button>
-
-    <div class="status" id="status">
-      Please upload an image to get started.
-    </div>
-  </div>
-
-  <div class="card result" id="result">
-    <h2 class="section-title">Before & After Result</h2>
-
-    <div class="result-grid">
-      <div>
-        <img id="before" alt="Before enhancement">
-        <p>Original</p>
-      </div>
-      <div>
-        <img id="after" alt="After enhancement">
-        <p>AI Enhanced</p>
-      </div>
-    </div>
-
-    <a id="download" class="download" download="AI-Enhanced-Photo.png">
-      ⬇ Download HD Photo
-    </a>
-  </div>
-
+<header><div class="brand">✦ ClearFace <i>Studio</i></div><div class="tag">FREE PHOTO ENHANCER</div></header>
+<main>
+<section class="hero"><div class="eyebrow">IN-BROWSER PHOTO ENHANCEMENT</div><h1>ঝাপসা ছবি করুন আরও <span class="grad">পরিষ্কার ও সুন্দর</span></h1><p>ছবি আপলোড করে এক ক্লিকে শার্পনেস, ক্ল্যারিটি ও ন্যাচারাল পোর্ট্রেট স্মুথিং করুন। কোনো অ্যাকাউন্ট বা API key প্রয়োজন নেই।</p></section>
+<section class="layout">
+<div class="panel">
+<h2>১. ছবি নির্বাচন করুন</h2>
+<label class="drop" id="drop" for="file"><div class="upicon">↑</div><b>ছবি এখানে ড্রপ করুন</b><small>অথবা ক্লিক করে JPG, PNG, WEBP নির্বাচন করুন</small><small>সর্বোচ্চ ১৫ MB · আপনার ছবি ডিভাইসেই থাকে</small></label>
+<input id="file" type="file" accept="image/jpeg,image/png,image/webp">
+<div class="filename" id="filename">কোনো ছবি নির্বাচন করা হয়নি</div>
+<h2>২. প্রসেসিং মোড</h2>
+<div class="modes">
+<label class="mode"><input type="radio" name="mode" value="auto" checked><div><b>✨ Auto Enhance</b><small>স্বয়ংক্রিয় শার্পনেস ও ক্ল্যারিটি</small></div></label>
+<label class="mode"><input type="radio" name="mode" value="portrait"><div><b>☺ Natural Portrait</b><small>হালকা স্কিন স্মুথিং ও ডিটেইল</small></div></label>
+<label class="mode"><input type="radio" name="mode" value="sharp"><div><b>⌕ Blur & Sharpness</b><small>শার্পনেস ও কনট্রাস্ট উন্নত করুন</small></div></label>
 </div>
-
-<footer>
-  © 2026 AI Photo Lab | Powered by AI Technology
-</footer>
-
+<div class="controls">
+<div class="control"><label for="sharp">Sharpness <output id="sharpVal">45%</output></label><input id="sharp" type="range" min="0" max="100" value="45"></div>
+<div class="control"><label for="smooth">Natural smoothing <output id="smoothVal">18%</output></label><input id="smooth" type="range" min="0" max="60" value="18"></div>
+<div class="control"><label for="light">Clarity / contrast <output id="lightVal">12%</output></label><input id="light" type="range" min="0" max="40" value="12"></div>
+</div>
+<button class="btn primary" id="apply" disabled>✦ ছবি Enhance করুন</button>
+<p class="hint">নোট: এটি সম্পূর্ণ ফ্রি, ব্রাউজার-ভিত্তিক ইমেজ এনহ্যান্সার। এটি ক্লাসিক ইমেজ প্রসেসিং ব্যবহার করে; ক্লাউড AI Face Restoration নয়।</p>
+</div>
+<div class="panel">
+<div class="previewhead"><h2>Before / After Preview</h2><span class="status" id="status">Waiting for photo</span></div>
+<div class="stage" id="stage"><div class="placeholder"><span>▧</span><strong>আপনার ছবির প্রিভিউ এখানে দেখাবে</strong><small>প্রথমে একটি ছবি আপলোড করুন</small></div></div>
+<div class="actions"><button class="btn secondary" id="reset">↺ Reset</button><button class="btn primary" id="download" disabled style="margin:0">↓ HD Download</button></div>
+<p class="hint">ডাউনলোডে PNG ফাইল তৈরি হবে। মূল ছবির aspect ratio বজায় থাকবে। বড় ছবির প্রসেসিংয়ে কিছুটা সময় লাগতে পারে।</p>
+</div>
+</section>
+<section class="features">
+<div class="feature">✦<b>Automatic Enhancement</b><small>এক ক্লিকে ছবি পরিষ্কার ও শার্প করার সুবিধা।</small></div>
+<div class="feature">◫<b>Before / After</b><small>প্রসেসিংয়ের ফলাফল তাৎক্ষণিকভাবে দেখুন।</small></div>
+<div class="feature">⬇<b>HD Export</b><small>মূল রেজোলিউশনে PNG হিসেবে সংরক্ষণ করুন।</small></div>
+</section>
+</main><footer>ClearFace Studio · Free browser-based photo tools</footer>
 <script>
-const photo = document.getElementById("photo");
-const original = document.getElementById("original");
-const preview = document.getElementById("preview");
-const enhanceBtn = document.getElementById("enhanceBtn");
-const statusText = document.getElementById("status");
-const smooth = document.getElementById("smooth");
-
-let selectedMode = "both";
-let uploadedFile = null;
-let resultUrl = null;
-
-photo.addEventListener("change", () => {
-  const file = photo.files[0];
-
-  if (!file) return;
-
-  if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
-    alert("Please select a JPG, PNG or WEBP image.");
-    photo.value = "";
-    return;
+const $=id=>document.getElementById(id);
+const file=$('file'),stage=$('stage'),apply=$('apply'),download=$('download');
+let source=null,sourceImage=null,processed=false;
+function setStatus(s){$('status').textContent=s}
+function showCanvas(c){stage.innerHTML='';stage.appendChild(c)}
+function loadFile(f){
+ if(!f)return;
+ if(!['image/jpeg','image/png','image/webp'].includes(f.type)){alert('JPG, PNG অথবা WEBP ছবি নির্বাচন করুন।');return}
+ if(f.size>15*1024*1024){alert('১৫ MB-এর কম ছবি নির্বাচন করুন।');return}
+ if(source)URL.revokeObjectURL(source);
+ source=URL.createObjectURL(f);sourceImage=new Image();
+ sourceImage.onload=()=>{const c=document.createElement('canvas');c.width=sourceImage.naturalWidth;c.height=sourceImage.naturalHeight;const x=c.getContext('2d');x.drawImage(sourceImage,0,0);showCanvas(c);apply.disabled=false;download.disabled=true;processed=false;$('filename').textContent=f.name+' · '+(f.size/1048576).toFixed(2)+' MB';setStatus('Original photo loaded')};
+ sourceImage.src=source;
+}
+file.addEventListener('change',e=>loadFile(e.target.files[0]));
+const drop=$('drop');['dragenter','dragover'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));
+[['sharp','sharpVal'],['smooth','smoothVal'],['light','lightVal']].forEach(([a,b])=>$(a).addEventListener('input',()=>$(b).value=$(a).value+'%'));
+document.querySelectorAll('input[name=mode]').forEach(el=>el.addEventListener('change',()=>{
+ if(el.checked){if(el.value==='portrait'){$('sharp').value=35;$('smooth').value=30;$('light').value=8}
+ else if(el.value==='sharp'){$('sharp').value=75;$('smooth').value=0;$('light').value=20}
+ else{$('sharp').value=45;$('smooth').value=18;$('light').value=12}
+ [['sharp','sharpVal'],['smooth','smoothVal'],['light','lightVal']].forEach(([a,b])=>$(b).value=$(a).value+'%');
+ }}));
+function processImage(){
+ if(!sourceImage)return;
+ apply.disabled=true;setStatus('Enhancing…');
+ // Work at original dimensions. A mild unsharp mask plus gentle luminance/contrast adjustment.
+ const w=sourceImage.naturalWidth,h=sourceImage.naturalHeight;
+ const c=document.createElement('canvas');c.width=w;c.height=h;
+ const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(sourceImage,0,0);
+ let img=ctx.getImageData(0,0,w,h),d=img.data;
+ const original=new Uint8ClampedArray(d);
+ const sharp=Number($('sharp').value)/100*.9;
+ const smooth=Number($('smooth').value)/100*.38;
+ const contrast=Number($('light').value)/100*.75;
+ // Gentle local smoothing via a small neighborhood average, blended subtly to preserve texture.
+ if(smooth>0){
+  const tmp=new Uint8ClampedArray(original);
+  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+   const i=(y*w+x)*4;
+   for(let k=0;k<3;k++){
+    const avg=(original[i-4+k]+original[i+4+k]+original[i-w*4+k]+original[i+w*4+k])/4;
+    tmp[i+k]=original[i+k]*(1-smooth)+avg*smooth;
+   }
   }
-
-  if (file.size > 10 * 1024 * 1024) {
-    alert("Image must be smaller than 10 MB.");
-    photo.value = "";
-    return;
+  for(let i=0;i<d.length;i++)d[i]=tmp[i];
+ }
+ const softened=new Uint8ClampedArray(d);
+ // Unsharp mask from the four-neighbour local average.
+ for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+  const i=(y*w+x)*4;
+  for(let k=0;k<3;k++){
+   const avg=(softened[i-4+k]+softened[i+4+k]+softened[i-w*4+k]+softened[i+w*4+k])/4;
+   let v=softened[i+k]+(softened[i+k]-avg)*sharp;
+   v=(v-127.5)*(1+contrast)+127.5;
+   d[i+k]=Math.max(0,Math.min(255,v));
   }
-
-  uploadedFile = file;
-
-  original.src = URL.createObjectURL(file);
-  preview.style.display = "block";
-  enhanceBtn.disabled = false;
-  statusText.textContent = "Your photo is ready for enhancement.";
-
-  document.getElementById("result").style.display = "none";
-});
-
-document.querySelectorAll(".mode").forEach(item => {
-  item.addEventListener("click", () => {
-    document.querySelectorAll(".mode").forEach(el =>
-      el.classList.remove("active")
-    );
-
-    item.classList.add("active");
-    selectedMode = item.dataset.mode;
-  });
-});
-
-smooth.addEventListener("input", () => {
-  document.getElementById("smoothValue").textContent =
-    smooth.value + "%";
-});
-
-enhanceBtn.addEventListener("click", async () => {
-
-  if (!uploadedFile) return;
-
-  enhanceBtn.disabled = true;
-  statusText.textContent = "✨ AI is enhancing your photo...";
-
-  const formData = new FormData();
-  formData.append("image", uploadedFile);
-  formData.append("mode", selectedMode);
-  formData.append("smoothness", smooth.value);
-
-  try {
-
-    // Your AI backend endpoint
-    const response = await fetch("/api/enhance", {
-      method: "POST",
-      body: formData
-    });
-
-    if (!response.ok) {
-      throw new Error("AI processing failed. Please try again.");
-    }
-
-    const blob = await response.blob();
-
-    if (!blob.type.startsWith("image/")) {
-      throw new Error("Server did not return an image.");
-    }
-
-    if (resultUrl) URL.revokeObjectURL(resultUrl);
-
-    resultUrl = URL.createObjectURL(blob);
-
-    document.getElementById("before").src =
-      original.src;
-
-    document.getElementById("after").src =
-      resultUrl;
-
-    document.getElementById("download").href =
-      resultUrl;
-
-    document.getElementById("result").style.display =
-      "block";
-
-    statusText.textContent =
-      "✅ Your photo has been enhanced successfully!";
-
-  } catch (error) {
-
-    statusText.textContent = "❌ " + error.message;
-
-  } finally {
-    enhanceBtn.disabled = false;
-  }
-
-});
+ }
+ ctx.putImageData(img,0,0);showCanvas(c);processed=true;download.disabled=false;apply.disabled=false;setStatus('Enhancement complete');
+}
+apply.addEventListener('click',()=>setTimeout(processImage,30));
+download.addEventListener('click',()=>{const c=stage.querySelector('canvas');if(!c)return;c.toBlob(blob=>{const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download='clearface-enhanced.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)},'image/png')});
+$('reset').addEventListener('click',()=>{if(source)URL.revokeObjectURL(source);source=null;sourceImage=null;file.value='';$('filename').textContent='কোনো ছবি নির্বাচন করা হয়নি';stage.innerHTML='<div class="placeholder"><span>▧</span><strong>আপনার ছবির প্রিভিউ এখানে দেখাবে</strong><small>প্রথমে একটি ছবি আপলোড করুন</small></div>';apply.disabled=true;download.disabled=true;processed=false;setStatus('Waiting for photo')});
 </script>
-
-</body>
-</html>
+</body></html>
