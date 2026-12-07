@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Photo Lab - Photo Enhancer</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:#f3f6fb;
+  color:#172033;
+}
+header{
+  background:#101827;
+  color:white;
+  padding:20px;
+  text-align:center;
+}
+header h1{font-size:26px}
+header p{color:#b7c4d8;margin-top:7px}
+.container{
+  max-width:850px;
+  margin:30px auto;
+  padding:15px;
+}
+.card{
+  background:white;
+  border-radius:18px;
+  padding:24px;
+  box-shadow:0 5px 25px #17203312;
+  margin-bottom:20px;
+}
+.upload{
+  border:2px dashed #8da4c5;
+  border-radius:14px;
+  padding:35px 15px;
+  text-align:center;
+  cursor:pointer;
+  background:#f8faff;
+}
+.upload:hover{border-color:#2563eb}
+.upload .symbol{font-size:45px}
+.upload h3{margin:12px 0}
+.upload p{color:#75839a;font-size:13px}
+input[type=file]{display:none}
+.preview{
+  display:none;
+  margin-top:20px;
+  text-align:center;
+}
+.preview img{
+  max-width:100%;
+  max-height:350px;
+  border-radius:12px;
+  object-fit:contain;
+}
+.section-title{
+  font-size:17px;
+  margin-bottom:15px;
+}
+.modes{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.mode{
+  border:2px solid #e1e7f0;
+  padding:17px 10px;
+  border-radius:12px;
+  cursor:pointer;
+  text-align:center;
+  background:white;
+}
+.mode.active{
+  border-color:#2563eb;
+  background:#eff6ff;
+  color:#1d4ed8;
+}
+.mode strong{display:block;margin:8px 0}
+.mode span{font-size:12px;color:#75839a}
+.range{
+  margin-top:20px;
+}
+.range input{width:100%;margin-top:12px}
+.range-label{
+  display:flex;
+  justify-content:space-between;
+  font-size:14px;
+}
+button{
+  border:0;
+  border-radius:11px;
+  padding:15px;
+  cursor:pointer;
+  font-size:15px;
+  font-weight:bold;
+}
+.enhance{
+  width:100%;
+  color:white;
+  background:linear-gradient(110deg,#2563eb,#7c3aed);
+  margin-top:22px;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.result{display:none}
+.result-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.result-grid img{
+  width:100%;
+  border-radius:10px;
+  max-height:300px;
+  object-fit:contain;
+  background:#f1f5f9;
+}
+.result-grid p{text-align:center;margin:8px;font-size:13px}
+.download{
+  display:block;
+  width:100%;
+  text-align:center;
+  text-decoration:none;
+  background:#16a34a;
+  color:white;
+  padding:15px;
+  border-radius:10px;
+  margin-top:18px;
+  font-weight:bold;
+}
+.status{
+  text-align:center;
+  margin-top:15px;
+  font-size:14px;
+  color:#64748b;
+}
+footer{
+  text-align:center;
+  padding:25px;
+  color:#64748b;
+  font-size:13px;
+}
+@media(max-width:500px){
+  .container{margin:15px auto}
+  .card{padding:17px}
+  header h1{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>✨ AI PHOTO LAB</h1>
+  <p>Professional AI Photo Enhancer</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2 class="section-title">Upload Your Photo</h2>
+
+    <label class="upload" for="photo">
+      <div class="symbol">📸</div>
+      <h3>Choose Your Image</h3>
+      <p>Click here to upload JPG, PNG or WEBP</p>
+      <p>Maximum size: 10 MB</p>
+    </label>
+
+    <input type="file" id="photo" accept="image/jpeg,image/png,image/webp">
+
+    <div class="preview" id="preview">
+      <h3 style="margin-bottom:12px">Original Photo</h3>
+      <img id="original" alt="Original photo">
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="section-title">Select Enhancement Mode</h2>
+
+    <div class="modes">
+      <div class="mode active" data-mode="both">
+        <div style="font-size:28px">✨</div>
+        <strong>Both AI Tools</strong>
+        <span>Blur + Face Smooth</span>
+      </div>
+
+      <div class="mode" data-mode="blur">
+        <div style="font-size:28px">🔍</div>
+        <strong>Blur Remove</strong>
+        <span>Restore image details</span>
+      </div>
+
+      <div class="mode" data-mode="face">
+        <div style="font-size:28px">😊</div>
+        <strong>Face Smooth</strong>
+        <span>Natural skin smoothing</span>
+      </div>
+
+      <div class="mode" data-mode="upscale">
+        <div style="font-size:28px">HD</div>
+        <strong>HD Enhance</strong>
+        <span>Improve image quality</span>
+      </div>
+    </div>
+
+    <div class="range">
+      <div class="range-label">
+        <strong>Face Smoothness</strong>
+        <span id="smoothValue">40%</span>
+      </div>
+      <input type="range" id="smooth" min="0" max="100" value="40">
+    </div>
+
+    <button class="enhance" id="enhanceBtn" disabled>
+      ✨ Enhance Photo with AI
+    </button>
+
+    <div class="status" id="status">
+      Please upload an image to get started.
+    </div>
+  </div>
+
+  <div class="card result" id="result">
+    <h2 class="section-title">Before & After Result</h2>
+
+    <div class="result-grid">
+      <div>
+        <img id="before" alt="Before enhancement">
+        <p>Original</p>
+      </div>
+      <div>
+        <img id="after" alt="After enhancement">
+        <p>AI Enhanced</p>
+      </div>
+    </div>
+
+    <a id="download" class="download" download="AI-Enhanced-Photo.png">
+      ⬇ Download HD Photo
+    </a>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 AI Photo Lab | Powered by AI Technology
+</footer>
+
+<script>
+const photo = document.getElementById("photo");
+const original = document.getElementById("original");
+const preview = document.getElementById("preview");
+const enhanceBtn = document.getElementById("enhanceBtn");
+const statusText = document.getElementById("status");
+const smooth = document.getElementById("smooth");
+
+let selectedMode = "both";
+let uploadedFile = null;
+let resultUrl = null;
+
+photo.addEventListener("change", () => {
+  const file = photo.files[0];
+
+  if (!file) return;
+
+  if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
+    alert("Please select a JPG, PNG or WEBP image.");
+    photo.value = "";
+    return;
+  }
+
+  if (file.size > 10 * 1024 * 1024) {
+    alert("Image must be smaller than 10 MB.");
+    photo.value = "";
+    return;
+  }
+
+  uploadedFile = file;
+
+  original.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+  enhanceBtn.disabled = false;
+  statusText.textContent = "Your photo is ready for enhancement.";
+
+  document.getElementById("result").style.display = "none";
+});
+
+document.querySelectorAll(".mode").forEach(item => {
+  item.addEventListener("click", () => {
+    document.querySelectorAll(".mode").forEach(el =>
+      el.classList.remove("active")
+    );
+
+    item.classList.add("active");
+    selectedMode = item.dataset.mode;
+  });
+});
+
+smooth.addEventListener("input", () => {
+  document.getElementById("smoothValue").textContent =
+    smooth.value + "%";
+});
+
+enhanceBtn.addEventListener("click", async () => {
+
+  if (!uploadedFile) return;
+
+  enhanceBtn.disabled = true;
+  statusText.textContent = "✨ AI is enhancing your photo...";
+
+  const formData = new FormData();
+  formData.append("image", uploadedFile);
+  formData.append("mode", selectedMode);
+  formData.append("smoothness", smooth.value);
+
+  try {
+
+    // Your AI backend endpoint
+    const response = await fetch("/api/enhance", {
+      method: "POST",
+      body: formData
+    });
+
+    if (!response.ok) {
+      throw new Error("AI processing failed. Please try again.");
+    }
+
+    const blob = await response.blob();
+
+    if (!blob.type.startsWith("image/")) {
+      throw new Error("Server did not return an image.");
+    }
+
+    if (resultUrl) URL.revokeObjectURL(resultUrl);
+
+    resultUrl = URL.createObjectURL(blob);
+
+    document.getElementById("before").src =
+      original.src;
+
+    document.getElementById("after").src =
+      resultUrl;
+
+    document.getElementById("download").href =
+      resultUrl;
+
+    document.getElementById("result").style.display =
+      "block";
+
+    statusText.textContent =
+      "✅ Your photo has been enhanced successfully!";
+
+  } catch (error) {
+
+    statusText.textContent = "❌ " + error.message;
+
+  } finally {
+    enhanceBtn.disabled = false;
+  }
+
+});
+</script>
+
+</body>
+</html>
